@@ -1,0 +1,3 @@
+[submodule "Vendor/idevice-src"]
+	path = Vendor/idevice-src
+	url = https://github.com/jkcoxson/idevice

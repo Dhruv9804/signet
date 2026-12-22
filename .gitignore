@@ -1,0 +1,22 @@
+# Build output
+build/
+build-device/
+TestApp/build/
+Vendor/target/
+Vendor/*.log
+*.xcodeproj
+.DS_Store
+
+# Never commit signing material or packaged apps
+identity/
+*.p12
+*.pfx
+*.pem
+*.cer
+*.key
+*.mobileprovision
+*password*
+*.ipa
+
+# Your own bundle ID prefix and team
+Local.xcconfig

@@ -1,0 +1,6 @@
+// Bundle identifiers must be unique to your developer team, so set your own prefix.
+// Create Local.xcconfig next to this file (it is git-ignored) with, for example:
+//   BUNDLE_ID_PREFIX = com.yourname
+//   DEVELOPMENT_TEAM = ABCDE12345
+BUNDLE_ID_PREFIX = com.example
+#include? "Local.xcconfig"

@@ -1,0 +1,5 @@
+module SignetCore {
+    header "idevice.h"
+    header "signet.h"
+    export *
+}

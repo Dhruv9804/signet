@@ -1,0 +1,31 @@
+[package]
+name = "signet-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+# Device layer: pairing, tunnel, file transfer, install. Its C API is re-exported from this library.
+idevice-ffi = { path = "../Vendor/idevice-src/ffi", default-features = false, features = [
+  "afc", "installation_proxy", "misagent", "remote_pairing", "rsd", "tunnel_tcp_stack", "tcp", "heartbeat", "ring",
+] }
+# Direct use of the pairing types, for a pairing identity that is unique per attempt.
+idevice = { path = "../Vendor/idevice-src/idevice", default-features = false, features = ["remote_pairing", "ring"] }
+tokio = { version = "1", features = ["rt", "net"] }
+uuid = { version = "1", features = ["v4"] }
+# Code signing.
+apple-codesign = { version = "0.29", default-features = false }
+anyhow = "1"
+plist = "1.7"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+goblin = "0.9"
+walkdir = "2"
+libc = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = false
+strip = "debuginfo"
